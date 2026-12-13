@@ -1,24 +1,36 @@
 <template>
   <div class="welcome-container">
-    <img src="/image/logo.png" alt="ST CardPlus" class="logo" />
-    <h1 class="title">欢迎使用 ST CardPlus</h1>
-    <p class="subtitle">你今天要创造些什么？</p>
-    <p class="hint">请从导航栏选择要编辑的内容 · 或者随便试试？</p>
-
-    <div class="did-you-know-card">
-      <div class="did-you-know-head">
-        <div class="did-you-know-title">
-          你知道吗
-          <el-icon class="did-you-know-title-icon">
-            <QuestionFilled />
-          </el-icon>
+    <div class="welcome-content">
+      <div class="welcome-header">
+        <img src="/image/logo.png" alt="ST CardPlus" class="logo" />
+        <div class="welcome-copy">
+          <h1 class="title">欢迎使用 ST CardPlus</h1>
+          <p class="subtitle">你今天要创造些什么？</p>
+          <p class="hint">请从导航栏选择要编辑的内容 · 或者随便试试？</p>
         </div>
-        <el-button size="small" text class="did-you-know-next-btn" aria-label="下一条提示" title="下一条提示"
-          @click="pickRandomTip">
-          下一个
-        </el-button>
       </div>
-      <p class="did-you-know-text">{{ randomTip }}</p>
+
+      <div class="did-you-know-card">
+        <div class="did-you-know-head">
+          <div class="did-you-know-title">
+            你知道吗
+            <el-icon class="did-you-know-title-icon">
+              <QuestionFilled />
+            </el-icon>
+          </div>
+          <el-button size="small" text class="did-you-know-next-btn" aria-label="下一条提示" title="下一条提示"
+            @click="pickRandomTip">
+            下一个
+          </el-button>
+        </div>
+        <p class="did-you-know-text">{{ randomTip }}</p>
+      </div>
+
+      <a class="feedback-button" href="https://github.com/jiuci18/st_cardplus" target="_blank" rel="noopener noreferrer"
+        data-external-link="true">
+        <Icon icon="mdi:github" width="18" height="18" />
+        <span>反馈与建议</span>
+      </a>
     </div>
 
     <div v-if="updateAvailable" class="update-notice" role="status" aria-live="polite" tabindex="0"
@@ -33,6 +45,7 @@
 
 <script setup lang="ts">
 import { QuestionFilled } from '@element-plus/icons-vue';
+import { Icon } from '@iconify/vue';
 import { onActivated, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAppUpdate } from '@/composables/useAppUpdate';
@@ -104,14 +117,21 @@ onActivated(() => {
 <style scoped>
 .welcome-container {
   display: flex;
+  flex: 1;
+  min-height: 100%;
+  box-sizing: border-box;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-top: 16vh;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 2rem 1rem;
+  text-align: left;
 }
 
 .logo {
   width: 7.5rem;
+  flex: 0 0 auto;
   border-radius: 1rem;
   box-shadow:
     0 10px 15px -3px rgba(0, 0, 0, 0.1),
@@ -122,7 +142,7 @@ onActivated(() => {
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 700;
-  margin-top: 1.5rem;
+  margin-top: 0;
   margin-bottom: 0.5rem;
   color: var(--el-text-color-primary);
 }
@@ -140,13 +160,51 @@ onActivated(() => {
   color: var(--el-text-color-regular);
 }
 
-.did-you-know-card {
-  margin-top: 1.75rem;
+.welcome-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
   width: min(90vw, 40rem);
+}
+
+.welcome-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  text-align: left;
+}
+
+.did-you-know-card {
+  margin-top: 0;
+  width: 100%;
+  box-sizing: border-box;
   padding: 0.9rem 1rem;
-  border-radius: 0.8rem;
-  background: var(--el-fill-color-extra-light);
+  border-left: 3px solid var(--el-color-primary);
+  background: transparent;
+}
+
+.feedback-button {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
   border: 1px solid var(--el-border-color-light);
+  border-radius: 0.65rem;
+  background: var(--el-fill-color-extra-light);
+  color: var(--el-text-color-regular);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.feedback-button:hover {
+  color: var(--el-color-primary);
+  border-color: var(--el-color-primary-light-5);
+  background: var(--el-color-primary-light-9);
 }
 
 .did-you-know-title {

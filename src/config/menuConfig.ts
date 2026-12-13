@@ -101,7 +101,6 @@ const mainMenuItems: MenuItemConfig[] = [
     title: '正则编辑器',
     icon: 'Tickets',
     route: '/regex-editor',
-    beta: true,
     showInTabBar: false,
   },
   {
@@ -112,7 +111,6 @@ const mainMenuItems: MenuItemConfig[] = [
     title: '预设管理器',
     icon: 'DataLine',
     route: '/presetmanager',
-    beta: true,
     showInTabBar: false,
   },
   {
@@ -209,7 +207,6 @@ const toolboxToolItems: MenuItemConfig[] = [
     title: '树状键值填写器',
     icon: 'material-symbols:account-tree-outline',
     route: '/toolbox/key-value-filler',
-    beta: true,
     description: '用节点树填写嵌套键值，并导出为 JSON 或 YAML',
   },
 ];
