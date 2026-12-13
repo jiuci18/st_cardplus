@@ -20,7 +20,6 @@ export type { MenuItemConfig, MenuItemType, SidebarConfig };
 
 interface AppSettings {
   betaFeaturesEnabled: boolean;
-  useNewWelcomePage: boolean;
   umamiEnabled: boolean;
   disableSyncSnapshotRecovery: boolean;
   autoSaveInterval: number;
@@ -133,7 +132,6 @@ export const restoreLocalStorageSnapshot = (
 
 const defaultSettings: AppSettings = {
   betaFeaturesEnabled: false,
-  useNewWelcomePage: false,
   umamiEnabled: true,
   disableSyncSnapshotRecovery: false,
   autoSaveInterval: 5,
