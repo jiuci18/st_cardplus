@@ -2,4 +2,4 @@ allowBuilds:
   esbuild: true
   vue-demi: false
 overrides:
-  typescript: npm:typescript-native-bridge@6.0.3-bridge.16.tsgo.7.0.2
+  typescript: npm:typescript-native-bridge@6.0.3-bridge.22.tsgo.7.0.2
