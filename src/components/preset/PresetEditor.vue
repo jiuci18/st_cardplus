@@ -165,12 +165,18 @@
         </el-tab-pane>
         <el-tab-pane label="条目编辑" name="prompt" :disabled="!hasPromptItems">
           <el-form label-position="top">
-            <el-alert v-if="lockedTip" :title="lockedTip" type="info" :closable="false" class="mb-2" />
+            <el-alert v-if="lockedTip && !isSourceLocked" :title="lockedTip" type="info" :closable="false" class="mb-2" />
             <el-form-item label="条目名称">
               <div class="prompt-name-row">
                 <el-input v-model="localEditorState.promptName" placeholder="请输入条目名称" :disabled="isFullyLocked" />
                 <span>|</span>
-                <el-switch v-model="localEditorState.promptEnabled" active-text="激活" :disabled="isFullyLocked" />
+                <el-tooltip
+                  content="关闭后这条不会进入请求。聊天历史、对话示例关掉就是整段不发送"
+                  placement="top" :show-arrow="false">
+                  <span class="prompt-name-row-toggle">
+                    <el-switch v-model="localEditorState.promptEnabled" active-text="激活" />
+                  </span>
+                </el-tooltip>
                 <el-tooltip content="也可以在左侧列表双击条目，快速激活/取消激活" placement="top" :show-arrow="false">
                   <button type="button" class="prompt-hint-trigger" aria-label="激活玩法提示" :disabled="isFullyLocked">
                     <Icon icon="ph:info-duotone" />
@@ -179,7 +185,11 @@
               </div>
             </el-form-item>
             <el-form-item label="提示词内容">
-              <el-input v-model="localEditorState.promptContent" type="textarea" :rows="10" :readonly="isContentLocked"
+              <div v-if="isSourceLocked" class="prompt-locked-block">
+                <Icon icon="ph:lock-key-duotone" class="prompt-locked-block-icon" />
+                <span>{{ lockedTip }}，系统保留，修改填写无效</span>
+              </div>
+              <el-input v-else v-model="localEditorState.promptContent" type="textarea" :rows="10" :readonly="isContentLocked"
                 :placeholder="contentPlaceholder" />
             </el-form-item>
             <el-collapse v-model="promptAdvancedPanels">
@@ -187,7 +197,11 @@
                 <el-form-item label="开关">
                   <div class="switch-row">
                     <el-tag type="info">system_prompt: {{ localEditorState.promptSystem ? 'true' : 'false' }}</el-tag>
-                    <el-switch v-model="localEditorState.promptMarker" active-text="marker" :disabled="isFullyLocked" />
+                    <el-tooltip
+                      content="本条不提供内容，生成时由角色卡、世界书或聊天记录写入，只用来占位。此属性由预设文件决定，不能在此修改。"
+                      placement="top" :show-arrow="false">
+                      <el-tag type="info">标记（marker）：{{ localEditorState.promptMarker ? 'true' : 'false' }}</el-tag>
+                    </el-tooltip>
                   </div>
                 </el-form-item>
                 <div class="grid grid-cols-1 gap-x-4 md:grid-cols-2 xl:grid-cols-4">
@@ -481,8 +495,13 @@ const identifier = computed(() => props.selectedPrompt?.identifier || localEdito
 const lockedTip = computed(() => {
   const id = identifier.value || '';
   if (lockedSourceMap[id]) return lockedSourceMap[id];
-  if (fullyLockedIdentifiers.has(id)) return '此条目已锁定，不能编辑';
+  if (fullyLockedIdentifiers.has(id)) return '此条目已锁定，除激活开关外不能编辑';
   return '';
+});
+
+const isSourceLocked = computed(() => {
+  const id = identifier.value || '';
+  return Boolean(lockedSourceMap[id]);
 });
 
 const isContentLocked = computed(() => {
@@ -498,7 +517,7 @@ const isFullyLocked = computed(() => {
 const contentPlaceholder = computed(() => {
   const id = identifier.value || '';
   if (lockedSourceMap[id]) return lockedSourceMap[id];
-  if (fullyLockedIdentifiers.has(id)) return '此条目已锁定，不支持编辑';
+  if (fullyLockedIdentifiers.has(id)) return '此条目内容由系统提供，不支持编辑';
   return '在此编辑提示词内容';
 });
 
@@ -717,6 +736,11 @@ const handleRegexGenerated = ({ regex, replaceString }: { regex: string; replace
   margin-left: auto;
 }
 
+.prompt-name-row-toggle {
+  margin-left: auto;
+  display: inline-flex;
+}
+
 .prompt-hint-trigger {
   border: none;
   background: transparent;
@@ -727,6 +751,26 @@ const handleRegexGenerated = ({ regex, replaceString }: { regex: string; replace
   cursor: pointer;
   font-size: 18px;
   padding: 0;
+}
+
+.prompt-locked-block {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px dashed var(--el-border-color);
+  border-radius: var(--el-border-radius-base);
+  background: var(--el-fill-color-light);
+  color: var(--el-text-color-secondary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.prompt-locked-block-icon {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--el-color-info);
 }
 
 .prompt-hint-trigger:disabled {

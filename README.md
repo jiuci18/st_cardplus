@@ -4,10 +4,14 @@
 
 本应用专为角色扮演爱好者设计，提供直观的界面来编辑角色卡并生成输出，同时支持世界观设定管理通过集成现代前端技术与桌面应用框架，确保高效开发与良好（？）的用户体验
 
+> [!WARNING]
+> 程序当前非积极活跃状态，或不再主动添加新功能，issues 保持受理
+> 
+> 另外，`dev` 分支的缓存和原先的 dev 流页面将不再积极同步 `main` 分支的更新，请各位仍然在使用 dev 流的尽快切换到 main 的页面
+
 <div>
-  <a href="https://github.com/jiuci18/st_cardplus/tree/dev"><img src="https://img.shields.io/github/last-commit/jiuci18/st_cardplus/dev?label=dev%20last%20push&style=for-the-badge&logo=github" alt="dev last push"></a>
   <a href="https://github.com/jiuci18/st_cardplus"><img src="https://img.shields.io/github/last-commit/jiuci18/st_cardplus?label=repo%20last%20push&style=for-the-badge&logo=github" alt="repository last push"></a>
-  <a href="https://github.com/jiuci18/st_cardplus/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/jiuci18/st_cardplus?branch=dev&filename=package.json&label=%E5%BD%93%E5%89%8D%E7%89%88%E6%9C%AC&style=for-the-badge" alt="当前版本"></a>
+  <a href="https://github.com/jiuci18/st_cardplus/blob/main/package.json"><img src="https://img.shields.io/github/package-json/v/jiuci18/st_cardplus?branch=dev&filename=package.json&style=for-the-badge" alt="TAG"></a>
 </div>
 
 **Telegram 频道**：[St_CardPlus](https://t.me/jiuci_channel)
@@ -25,8 +29,6 @@
 - 世界书：内嵌全功能世界书解析/编辑器
 - 正则修正：提供智能文本选择器，无须了解正则，立刻生成
 - 工具箱：提供小工具
-
-## 最新版本
 
 最新版本可以访问网页版（在 Github 仓库列表右侧）或者获取`main`分支最后一次成功构建版本（稳定版）：
 

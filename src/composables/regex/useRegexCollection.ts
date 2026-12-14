@@ -165,10 +165,6 @@ export function useRegexCollection() {
         ElMessage.warning('类别内还有脚本，无法删除，请先移出或删除脚本');
         return false;
       }
-      if (Object.keys(regexCollection.value.categories).length <= 1) {
-        ElMessage.warning('不能删除最后一个类别');
-        return false;
-      }
       return true;
     };
     if (!canDelete()) return;

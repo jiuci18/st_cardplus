@@ -6,6 +6,7 @@ import type { PresetPrompt, PresetSelection } from '@/composables/preset/usePres
 import { usePresetAutoSave } from '@/composables/preset/usePresetAutoSave';
 import { defaultOpenAIPreset } from '@/types/openai-preset';
 import { cleanObject } from '@/utils/objectUtils';
+import { getPromptOrderList } from '@/composables/preset/utils/presetPromptOrder';
 
 interface UsePresetEditorStateOptions {
   activePreset: ComputedRef<StoredPresetFile | null>;
@@ -95,7 +96,8 @@ const extractExtras = (prompt: PresetPrompt) => {
 };
 
 const buildPromptStateFromPrompt = (
-  prompt: PresetPrompt | null
+  prompt: PresetPrompt | null,
+  enabled?: boolean
 ): Pick<
   PresetEditorState,
   | 'promptName'
@@ -116,7 +118,7 @@ const buildPromptStateFromPrompt = (
     promptContent: prompt.content || '',
     promptSystem: Boolean(prompt.system_prompt),
     promptMarker: Boolean(prompt.marker),
-    promptEnabled: Boolean(prompt.enabled),
+    promptEnabled: enabled ?? (typeof prompt.enabled === 'boolean' ? prompt.enabled : true),
     promptOrder: typeof prompt.order === 'number' ? prompt.order : null,
     promptExtraJson: extractExtras(prompt),
   };
@@ -164,7 +166,7 @@ export function usePresetEditorState(options: UsePresetEditorStateOptions) {
           role: editorState.value.promptRole,
           content: editorState.value.promptContent,
           system_prompt: editorState.value.promptSystem,
-          marker: editorState.value.promptMarker,
+          marker: selectedPrompt.value.marker,
           enabled: editorState.value.promptEnabled,
           order: editorState.value.promptOrder ?? undefined,
         };
@@ -230,9 +232,14 @@ export function usePresetEditorState(options: UsePresetEditorStateOptions) {
     selectedPrompt,
     (prompt) => {
       isLoadingData.value = true;
+      const identifier = prompt?.identifier;
+      const orderEnabled = identifier
+        ? getPromptOrderList((activePreset.value?.data as Record<string, any> | undefined)?.prompt_order)
+            .find((item) => item.identifier === identifier)?.enabled
+        : undefined;
       editorState.value = {
         ...editorState.value,
-        ...buildPromptStateFromPrompt(prompt),
+        ...buildPromptStateFromPrompt(prompt, orderEnabled),
       };
       syncSnapshotAfterLoad(presetAutoSave);
     },

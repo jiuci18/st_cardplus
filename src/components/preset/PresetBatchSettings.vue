@@ -34,9 +34,6 @@
                   <el-form-item label="激活">
                     <el-switch v-model="draft.enabled" active-text="激活" />
                   </el-form-item>
-                  <el-form-item label="Marker">
-                    <el-switch v-model="draft.marker" active-text="marker" />
-                  </el-form-item>
                   <el-form-item label="Role">
                     <el-select v-model="draft.role">
                       <el-option label="系统（system）" value="system" />
@@ -123,7 +120,6 @@ const emit = defineEmits<{
 
 const fields: BatchField[] = [
   { key: 'enabled', label: '激活' },
-  { key: 'marker', label: 'Marker' },
   { key: 'role', label: 'Role' },
   { key: 'injection_position', label: '注入位置' },
   { key: 'injection_depth', label: '注入深度' },
